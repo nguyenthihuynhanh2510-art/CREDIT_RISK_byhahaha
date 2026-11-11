@@ -293,16 +293,41 @@ st.markdown("""
     }
 
     /* TAB ĐANG ĐƯỢC CHỌN (ACTIVE TAB): NỀN XANH ĐẬM - CHỮ TRẮNG TINH KHÔI SẮC NÉT HOÀN TOÀN */
-    button[data-baseweb="tab"][aria-selected="true"] {
+    button[data-baseweb="tab"][aria-selected="true"],
+    div[data-testid="stTabs"] button[aria-selected="true"],
+    div[data-baseweb="tab-list"] button[aria-selected="true"] {
         background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%) !important;
-        border-color: #1E3A8A !important;
+        border: 2px solid #1E3A8A !important;
+        border-bottom: 2px solid #2563EB !important;
         box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
     }
-    button[data-baseweb="tab"][aria-selected="true"] * {
+    button[data-baseweb="tab"][aria-selected="true"] *,
+    button[data-baseweb="tab"][aria-selected="true"] p,
+    button[data-baseweb="tab"][aria-selected="true"] div,
+    button[data-baseweb="tab"][aria-selected="true"] span,
+    div[data-testid="stTabs"] button[aria-selected="true"] *,
+    div[data-testid="stTabs"] button[aria-selected="true"] p,
+    div[data-testid="stTabs"] button[aria-selected="true"] div,
+    div[data-testid="stTabs"] button[aria-selected="true"] span,
+    div[data-baseweb="tab-list"] button[aria-selected="true"] *,
+    div[data-baseweb="tab-list"] button[aria-selected="true"] p,
+    div[data-baseweb="tab-list"] button[aria-selected="true"] div,
+    div[data-baseweb="tab-list"] button[aria-selected="true"] span {
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
         font-weight: 800 !important;
         font-size: 15px !important;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+    }
+    
+    /* ẨN THANH GẠCH CHÂN ĐỎ MẶC ĐỊNH CỦA STREAMLIT TAB */
+    div[data-baseweb="tab-highlight"],
+    div[data-testid="stTabs"] [data-baseweb="tab-highlight"],
+    div[data-baseweb="tab-border"],
+    div[data-testid="stTabs"] [data-baseweb="tab-border"] {
+        background-color: transparent !important;
+        display: none !important;
+        height: 0px !important;
     }
 
     /* =========================================================================
@@ -1070,9 +1095,9 @@ def score_single_customer_dt(data_dict, product_code, market_mode, loan_amt):
         grade = 'Hạng 1 (< 2%)'
     elif fico >= 572:
         grade = 'Hạng 2 (2% - 5%)'
-    elif fico >= 540:
+    elif fico >= 551:
         grade = 'Hạng 3 (5% - 10%)'
-    elif fico >= 500:
+    elif fico >= 527:
         grade = 'Hạng 4 (10% - 20%)'
     else:
         grade = 'Hạng 5 (> 20%)'
@@ -1124,8 +1149,8 @@ def score_single_customer_dt(data_dict, product_code, market_mode, loan_amt):
     # CHÍNH SÁCH 3 VÙNG (3-ZONE ADAPTIVE RISK POLICY)
     is_green = (prob_pd <= pd_star) and (fico >= min_score) and (grade in allowed_grades) and (dsr_ratio <= 0.60 or inc_vnd == 0) and (not restrict_grey) and (not knockout_triggered)
     is_grey = (not knockout_triggered) and (
-        (restrict_grey and fico >= 500) or
-        ((not is_green) and (prob_pd <= min(0.20, 1.5 * pd_star)) and (fico >= 500))
+        (restrict_grey and fico >= 527) or
+        ((not is_green) and (prob_pd <= min(0.20, 1.5 * pd_star)) and (fico >= 527))
     )
     
     if knockout_triggered:
@@ -1234,9 +1259,9 @@ def score_single_customer_lr(data_dict, product_code, market_mode, loan_amt):
         grade = 'Hạng 1 (< 2%)'
     elif fico >= 572:
         grade = 'Hạng 2 (2% - 5%)'
-    elif fico >= 540:
+    elif fico >= 551:
         grade = 'Hạng 3 (5% - 10%)'
-    elif fico >= 500:
+    elif fico >= 527:
         grade = 'Hạng 4 (10% - 20%)'
     else:
         grade = 'Hạng 5 (> 20%)'
@@ -1284,8 +1309,8 @@ def score_single_customer_lr(data_dict, product_code, market_mode, loan_amt):
     # CHÍNH SÁCH 3 VÙNG
     is_green = (prob_pd <= pd_star) and (fico >= min_score) and (grade in allowed_grades) and (dsr_ratio <= 0.60 or inc_vnd == 0) and (not restrict_grey) and (not knockout_triggered)
     is_grey = (not knockout_triggered) and (
-        (restrict_grey and fico >= 500) or
-        ((not is_green) and (prob_pd <= min(0.20, 1.5 * pd_star)) and (fico >= 500))
+        (restrict_grey and fico >= 527) or
+        ((not is_green) and (prob_pd <= min(0.20, 1.5 * pd_star)) and (fico >= 527))
     )
     
     if knockout_triggered:
@@ -1401,9 +1426,9 @@ def score_single_customer_xgb(data_dict, product_code, market_mode, loan_amt):
         grade = 'Hạng 1 (< 2%)'
     elif fico >= 572:
         grade = 'Hạng 2 (2% - 5%)'
-    elif fico >= 540:
+    elif fico >= 551:
         grade = 'Hạng 3 (5% - 10%)'
-    elif fico >= 500:
+    elif fico >= 527:
         grade = 'Hạng 4 (10% - 20%)'
     else:
         grade = 'Hạng 5 (> 20%)'
@@ -1451,8 +1476,8 @@ def score_single_customer_xgb(data_dict, product_code, market_mode, loan_amt):
     # CHÍNH SÁCH 3 VÙNG
     is_green = (prob_pd <= pd_star) and (fico >= min_score) and (grade in allowed_grades) and (dsr_ratio <= 0.60 or inc_vnd == 0) and (not restrict_grey) and (not knockout_triggered)
     is_grey = (not knockout_triggered) and (
-        (restrict_grey and fico >= 500) or
-        ((not is_green) and (prob_pd <= min(0.20, 1.5 * pd_star)) and (fico >= 500))
+        (restrict_grey and fico >= 527) or
+        ((not is_green) and (prob_pd <= min(0.20, 1.5 * pd_star)) and (fico >= 527))
     )
     
     if knockout_triggered:
@@ -1890,7 +1915,7 @@ st.markdown(f"""
     <div style="display: flex; justify-content: space-between; align-items: center;">
         <div>
             <h1 style="color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; margin: 0; font-size: 27px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.4);">SmartCredit Banking AI Portal</h1>
-            <div class="sub-header-desc" style="color: #F0F9FF !important; -webkit-text-fill-color: #F0F9FF !important; margin: 6px 0 0 0; font-size: 15px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">Hệ thống Thẩm định & Quản trị Rủi ro Tín dụng Đa Mô hình theo Chuẩn Basel II Trụ cột 1-2 & IFRS 9</div>
+            <div class="sub-header-desc" style="color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; margin: 6px 0 0 0; font-size: 15px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">Hệ thống Thẩm định & Quản trị Rủi ro Tín dụng Đa Mô hình theo Chuẩn Basel II Trụ cột 1-2 & IFRS 9</div>
         </div>
         <div style="text-align: right;">
             <div style="font-size: 12px; font-weight: 700; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; display: inline-block; border: 1px solid rgba(255,255,255,0.3);">
